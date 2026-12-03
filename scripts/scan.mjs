@@ -144,6 +144,26 @@ const RULES = {
     desc: '上线内容里出现 Lorem / TODO / FIXME',
     fix: '换真实文案，或明确标注示例',
   },
+  'scale-zero': {
+    severity: 'P1',
+    desc: '用 scale(0) 作为入场起点',
+    fix: '改为 scale(0.9–0.97) + opacity: 0；现实里没有东西从“无”里出现',
+  },
+  'ease-in-ui': {
+    severity: 'P3',
+    desc: 'UI 动效使用 ease-in',
+    fix: '进入/退出用 ease-out；移动用 ease-in-out；UI 上不要用 ease-in',
+  },
+  'motion-too-long': {
+    severity: 'P2',
+    desc: 'UI 动效时长超过 400ms',
+    fix: 'UI 动效 <300ms；弹层可到 500ms，并写明理由',
+  },
+  'eyebrow-class': {
+    severity: 'P2',
+    desc: '标题上方的 eyebrow / kicker 标签',
+    fix: '删掉标签，让标题自己承重；标题不需要前置说明',
+  },
 };
 
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F02F}]/u;
@@ -376,6 +396,27 @@ function scanFile(file, findings) {
     // P3 · transition: all
     if (/transition-all|transition\s*:\s*all\b/i.test(line)) {
       add('transition-all', n, 'transition: all 会触发意外动画并拖慢渲染。');
+    }
+
+    // P1 · scale(0) 入场
+    if (/\bscale\(\s*0(?:\.0+)?\s*\)/i.test(line) || /\bscale\s*:\s*0(?:\.0+)?\b/i.test(line) || /\bscale-0\b/.test(line)) {
+      add('scale-zero', n, 'scale(0) 让元素像从无到有地出现，手感错误。');
+    }
+
+    // P3 · UI 上的 ease-in
+    if (/\bease-in\b/i.test(line) && !/ease-in-out/i.test(line)) {
+      add('ease-in-ui', n, 'ease-in 开始慢，延迟的正是用户盯着的那一刻。');
+    }
+
+    // P2 · UI 动效过长
+    const durMatch = line.match(/(?:transition|animation)(?:-duration)?\s*:[^;{}]*?(\d{3,})ms/i);
+    if (durMatch && Number(durMatch[1]) > 400) {
+      add('motion-too-long', n, `动效时长 ${durMatch[1]}ms 超过 UI 的 400ms 上限。`);
+    }
+
+    // P2 · eyebrow / kicker 标签
+    if (/class(?:Name)?\s*=\s*["'][^"']*\b(?:eyebrow|kicker)\b/i.test(line)) {
+      add('eyebrow-class', n, '标题上方的前置小标签是模板特征；删掉后标题仍然成立。');
     }
 
     // P3 · 硬编码颜色

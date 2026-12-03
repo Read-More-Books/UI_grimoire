@@ -54,6 +54,37 @@
 
 分数不是重点，**排序**才是。24 分里先修哪个，比总分多少重要。
 
+## 三之二、模式化评分表
+
+软件界面用上面的 6×4。其他模式换表，不要拿后台标准去评营销页。
+
+### Persuade（营销 / 官网）· 6 轴 × 5 分
+| 轴 | 看什么 |
+|---|---|
+| Philosophy 观点 | 有没有一个可被不同意的明确主张，还是正确的废话 |
+| Hierarchy 层级 | 5 秒测试；首屏是否说清卖什么、给谁、下一步 |
+| Execution 执行 | 间距、字体、图片、状态、细节是否一次到位 |
+| Specificity 具体 | 换一个同行业品牌是否还成立；事实是否真实 |
+| Restraint 克制 | 是否多了一个装饰；删掉是否更好 |
+| Variety 变化 | 与最近三次是否至少 3 个结构轴不同 |
+
+低于 3 的轴先改计划，不要先改像素。
+
+### Read（文档 / 内容）· 6 轴 × 4 分
+结构（标题层级/目录/锚点）、排版（measure/行高/代码与表格）、检索（搜索/深链接/面包屑）、导航（上一篇/下一篇/版本）、可访问性、内容质量。
+
+### Experience（作品集 / 展示）· 6 轴 × 4 分
+作品先行、节奏与留白、作品元信息可扫读、切换连续性、交互克制、性能与图片质量。
+
+### Brand（品牌）· 6 轴 × 4 分
+机制（一句话能否说清）、识别性（盖住名字还认得出）、具体性（换品牌是否还成立）、系统完整（小尺寸/单色/深底/动效）、测量（对比度/色盲/字形/授权）、表达（有没有一个响亮动作）。
+
+### Showcase（演示 / 规格）· 6 轴 × 4 分
+可信度、构图与裁切、层级（眼睛落点）、动效因果、细节（图标/排版/间距）、完成度（poster/循环/无空白帧）。
+
+### Motion（动效）· 按 `09-motion.md` 的裁决
+不评分，直接给 **Block / Approve**，并附 Before/After/Why 表。Block 条件：破坏手感、键盘高频动画、UI 上 `scale(0)` 或 `ease-in`、易修的 GPU 问题。
+
 ## 四、严重度
 
 | 级别 | 定义 | 例子 | 处理 |
@@ -167,6 +198,10 @@ node scripts/scan.mjs src/ --list-rules
 | `emoji-icon` | P2 | 按钮/导航里用 emoji 当图标 |
 | `no-viewport-meta` | P2 | HTML 缺 viewport |
 | `transition-all` | P3 | `transition: all` |
+| `scale-zero` | P1 | `scale(0)` 作为入场起点 |
+| `motion-too-long` | P2 | UI 动效 >400ms |
+| `ease-in-ui` | P3 | UI 动效使用 `ease-in` |
+| `eyebrow-class` | P2 | 标题上方的 eyebrow / kicker |
 | `hardcoded-hex` | P3 | 非 token 行的十六进制颜色 |
 | `zindex-high` | P3 | z-index >100 |
 | `arbitrary-spacing` | P3 | `p-[13px]` 等任意值 |
@@ -182,6 +217,7 @@ node scripts/scan.mjs src/ --list-rules
 # UI 评审：<面名称>
 
 范围：<文件/路由>
+模式：<Operate / Persuade / Read / Experience / Brand / Showcase / Motion>
 平台：<Web / 桌面 / 后台> · 视口：<360/768/1440> · 主题：<浅/深>
 证据：<代码 + 本地运行 + 键盘 + 扫描>
 
@@ -254,6 +290,8 @@ node scripts/scan.mjs src/ --list-rules
 - 把“我觉得”写成“用户会”。
 - 只报问题，不给具体改法。
 - 把营销页标准套到后台（大留白、大标题、讲故事）。
+- 把后台标准套到营销页（只谈任务、密度、状态，不看第一眼与信任）。
+- 不先定模式就开始评分。
 - 忽略深色、窄屏、200% 缩放。
 - 把 P3 视觉问题排到 P0 前面。
 - 建议“重做整个页面”而不是修最小单元。

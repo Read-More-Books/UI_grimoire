@@ -10,22 +10,32 @@
 
 ```
 software-ui-design/
-├── SKILL.md                  # 技能入口：路由、铁律、命令、输出契约
+├── SKILL.md                  # 技能入口：模式路由、铁律、命令、输出契约
 ├── INSTALL.md                # 本文件
 ├── references/
-│   ├── 01-foundations.md     # 原则、密度、token、字体、色彩、布局
-│   ├── 02-surfaces.md        # 导航/看板/表格/表单/设置/弹窗/命令面板/空状态
-│   ├── 03-platforms.md       # 桌面客户端/Web/后台/响应式/深色/i18n
-│   ├── 04-quality.md         # 状态、键盘、可访问性、错误、文案、性能
-│   ├── 05-antipatterns.md    # “AI 味”清单与改法
-│   └── 06-review.md          # critique/audit/scan/polish 流程与报告模板
+│   ├── 01-foundations.md     # 软件：原则、密度、token、字体、色彩、布局
+│   ├── 02-surfaces.md        # 软件：导航/看板/表格/表单/设置/弹窗/命令面板/空状态
+│   ├── 03-platforms.md       # 软件：桌面客户端/Web/后台/响应式/深色/i18n
+│   ├── 04-quality.md         # 软件：状态、键盘、可访问性、错误、文案、性能
+│   ├── 05-antipatterns.md    # 软件：“AI 味”清单与改法
+│   ├── 06-review.md          # 评审：critique/audit/scan/polish 与模式化评分
+│   ├── 07-modes.md           # 场景：Operate/Persuade/Read/Experience/Brand/Showcase
+│   ├── 08-taste.md           # 品味：反模板、AI 默认值、具体性、变化、克制
+│   ├── 09-motion.md          # 动效：闸门、工具、曲线、编排、审查
+│   ├── 10-brand.md           # 品牌：机制、决策轴、logo/字体/色板、规范包
+│   ├── 11-showcase.md        # 演示：faux UI、hero 动图、技术规格图
+│   └── 12-craft.md           # 打磨：质量地板、细节、收尾、bolder/quieter/distill
 ├── scripts/
 │   └── scan.mjs              # 零依赖反模式扫描器
 └── templates/
     ├── PRODUCT.md            # 产品上下文模板
     ├── DESIGN.md             # 设计系统模板
-    └── REVIEW.md             # 评审报告模板
+    ├── REVIEW.md             # 评审报告模板
+    ├── BRAND.md              # 品牌识别模板
+    └── MOTION.md             # 动效系统模板
 ```
+
+**一次只读需要的 1–2 个参考。** 软件界面读 01–05；营销读 07–08；动效读 09；品牌读 10；演示/规格图读 11；发布前读 12。
 
 ## 安装到 Trae（推荐）
 
@@ -100,11 +110,15 @@ Codex CLI 用 `$software-ui-design` 或 `/skills` 呼出；Claude Code 用 `/ski
 ```
 用 software-ui-design 评审这个设置页
 按 software-ui-design 把这张数据表格重做
+用 software-ui-design 给这个落地页做 persuade
+用 software-ui-design 给这个产品做品牌识别
+用 software-ui-design 审查这段动效
+用 software-ui-design 做一张组件技术规格图
 用 software-ui-design 检查深色模式和键盘可达性
 用 software-ui-design 给这个表单补齐空/错/加载状态
 ```
 
-技能描述里已经写入了触发词：`UI 设计`、`UX 评审`、`后台界面`、`admin`、`dashboard`、`desktop app`、`设计系统`、`design review`、`critique`、`audit`、`polish`、`界面太丑/太空/太挤`。大多数工具会自动匹配。
+技能描述里已经写入了触发词：`UI 设计`、`UX 评审`、`后台界面`、`admin`、`dashboard`、`desktop app`、`设计系统`、`design review`、`critique`、`audit`、`polish`、`landing page`、`营销页`、`品牌`、`brand`、`logo`、`动效`、`animation`、`micro-interaction`、`演示`、`demo`、`spec sheet`、`界面太丑/太空/太挤`。大多数工具会自动匹配。
 
 ### 2. 显式调用技能
 
@@ -119,7 +133,7 @@ Codex CLI 用 `$software-ui-design` 或 `/skills` 呼出；Claude Code 用 `/ski
 技能识别这些命令，可单独使用，也可带目标：
 
 ```
-critique 设置页                 # 6 维评分 + P0–P3 问题
+critique 设置页                 # 按模式评分 + P0–P3 问题
 audit 深色模式和键盘             # 技术审计
 polish 结算流程                 # 发布前收尾
 density 订单列表                # 调信息密度
@@ -129,11 +143,31 @@ tokens                          # 收敛设计 token
 copy 空状态和错误文案            # 重写文案
 harden 导入流程                 # 错误/边界/i18n/权限
 adapt 桌面端和窄屏               # 平台与响应式适配
-redesign 仪表盘                 # 重做一个面
+redesign 仪表盘                 # 重做一个面（替换视觉世界）
 spec 项目详情页                 # 产出实现规格
 init                            # 生成 PRODUCT.md
 document                        # 生成 DESIGN.md
 scan src/                       # 跑确定性扫描
+
+mode 这个站是什么类型            # 判定场景与成功标准
+shape 新的定价页                # 写代码前先规划
+persuade 官网首页               # 营销页设计/重做
+taste 这个落地页                # 去模板感、反 AI slop
+study stripe.com / linear.app   # 研究参考站
+bolder 这个 hero                # 放大平淡设计
+quieter 这个仪表盘              # 收敛过度设计
+distill 这个设置页              # 砍到本质
+delight 支付成功                # 加低频记忆点
+typeset 博客文章                # 修字体层级
+colorize 单色后台                # 加策略性色彩
+layout 首页 section             # 修间距与节奏
+animate 下拉菜单                # 从零设计动效
+motion-review src/components    # 审查动效代码
+brand 新咖啡品牌                # 品牌识别
+demo hero 产品演示              # faux UI / hero 动图
+spec-sheet 输入框               # 技术规格图 / redline
+onboard 新用户首次进入           # 首用与空状态
+live                            # 浏览器内变体迭代
 ```
 
 没有命令时，技能按默认流程走：**读上下文 → 测绘现状 → 选一个面 → 补状态 → 改 → 验证**。
@@ -153,7 +187,7 @@ node scripts/scan.mjs --list-rules       # 所有规则
 - run: node tools/software-ui-design/scripts/scan.mjs src/ --min=P1
 ```
 
-扫描器只查可确定的问题（焦点、可访问名称、alt、原生弹窗、渐变、硬编码色、过小字号等）。层级、密度、文案、流程仍需模型/人判断。
+扫描器只查可确定的问题（焦点、可访问名称、alt、原生弹窗、渐变、硬编码色、过小字号、`scale(0)`、`ease-in`、过长动效、eyebrow 等）。层级、密度、文案、流程、品味与品牌仍需模型/人判断。
 
 ## 验证安装
 
@@ -186,6 +220,8 @@ node scripts/scan.mjs --list-rules       # 所有规则
 ## 设计取舍
 
 - **只写 `name` + `description` 两个 frontmatter 字段**，最大化跨工具兼容。
-- 参考按主题拆分，SKILL.md 只做路由，避免一次加载全部内容。
+- 参考按主题拆分，SKILL.md 只做“模式路由 + 场景路由”，避免一次加载全部内容。
 - 不绑定任何框架：示例覆盖 React/Vue/Svelte/HTML，但原则适用于 Qt、WPF、Flutter、SwiftUI。
-- 不复制营销页方法论；所有规则都围绕“任务完成、信息密度、状态完整、键盘可达”。
+- 软件界面能力保持原样：六份核心参考、命令体系、扫描器与三份模板都不删。
+- 扩展部分按模式隔离：营销看 07/08，动效看 09，品牌看 10，演示看 11，打磨看 12。不要求一次读完。
+- 每个模式有自己的成功标准与评分表；不要拿后台的密度标准去评落地页，也不要拿营销的第一眼标准去评数据表格。
